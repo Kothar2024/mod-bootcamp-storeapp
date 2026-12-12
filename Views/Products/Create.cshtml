@@ -1,0 +1,44 @@
+@model Product
+@{
+    ViewData["Title"] = "Add product";
+}
+
+<h1>Add product</h1>
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.CategoryList" class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input name="description" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label d-block">Tags</label>
+        @foreach (Tag tag in ViewBag.TagList)
+        {
+            <div class="form-check form-check-inline">
+                <input type="checkbox" name="tagIds" value="@tag.Id"
+                       id="tag-@tag.Id" class="form-check-input" />
+                <label for="tag-@tag.Id" class="form-check-label">@tag.Name</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-link">Back</a>
+</form>
